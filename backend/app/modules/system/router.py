@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Request
-
+from app.core.config import settings
 
 router = APIRouter(
     tags=["系统管理"]
@@ -20,6 +20,7 @@ async def get_info(request: Request):
         "name": request.app.title,
         "version": request.app.version,
         "description": request.app.description,
+        "env":settings.app_env,
         "author": "Shadows"
     }
 

@@ -1,12 +1,14 @@
 from fastapi import FastAPI
 
+from app.core.config import settings
 from app.modules.system.router import router as system_router
 
 
 app = FastAPI(
-    title="ResearchFlow",
-    description="AI 智能科研助手后端服务",
-    version="0.1.0"
+    title=settings.app_name,
+    description=settings.app_description,
+    version=settings.app_version,
+    debug=settings.app_debug,
 )
 
 
