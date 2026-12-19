@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     app_description: str = "AI 智能科研助手后端服务"
     app_debug: bool = False
-    app_env: str="development"
+    app_env: str = "development"
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",
