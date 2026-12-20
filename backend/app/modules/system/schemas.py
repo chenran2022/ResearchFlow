@@ -7,6 +7,7 @@ class HealthResponse(BaseModel):
     status: str
     service: str
 
+
 class AppInfoResponse(BaseModel):
     """应用基本信息响应模型。"""
 
@@ -15,6 +16,7 @@ class AppInfoResponse(BaseModel):
     description: str
     env: str
     author: str
+
 
 class VersionResponse(BaseModel):
     version: str

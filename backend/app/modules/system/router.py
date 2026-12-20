@@ -6,7 +6,7 @@ from app.modules.system.schemas import (
     HealthResponse,
     VersionResponse,
 )
-
+from app.core.response import ApiResponse
 
 router = APIRouter(
     tags=["系统管理"]
@@ -21,18 +21,24 @@ async def health_check(request: Request):
     }
 
 
-@router.get("/info", response_model=AppInfoResponse)
+@router.get("/info", response_model=ApiResponse[AppInfoResponse])
 async def get_info(request: Request):
-    return {
-        "name": request.app.title,
-        "version": request.app.version,
-        "description": request.app.description,
-        "env": settings.app_env,
-        "author": "Shadows"
-    }
 
-@router.get("/version", response_model=VersionResponse)
+    info = AppInfoResponse(
+        name=request.app.title,
+        version=request.app.version,
+        description=request.app.description,
+        env=settings.app_env,
+        author="Shadows",
+    )
+
+    return ApiResponse[AppInfoResponse](data=info)
+
+
+
+@router.get("/version", response_model=ApiResponse[VersionResponse])
 async def version_check(request: Request):
-    return {
-        "version": request.app.version
-    }
+    info =VersionResponse(
+        version=request.app.version,
+    )
+    return ApiResponse[VersionResponse](data=info)
