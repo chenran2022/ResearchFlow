@@ -31,3 +31,5 @@ Thumbs.db
 # 本地上传文件与模型
 uploads/
 models_cache/
+
+Codex对话记录.md
