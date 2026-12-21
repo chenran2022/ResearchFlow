@@ -42,3 +42,14 @@ async def version_check(request: Request):
         version=request.app.version,
     )
     return ApiResponse[VersionResponse](data=info)
+
+
+from app.core.exceptions import PaperNotFoundError
+
+@router.get("/debug/papers/{paper_id}")
+async def debug_paper_not_found(paper_id: int):
+    raise PaperNotFoundError(paper_id)
+
+@router.get("/debug/error")
+async def debug_unexpected_error():
+    raise RuntimeError("内部测试错误")

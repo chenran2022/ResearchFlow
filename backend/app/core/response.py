@@ -11,4 +11,4 @@ class ApiResponse(BaseModel, Generic[T]):
 
     code: int = 0
     message: str = "success"
-    data: T
+    data: T | None = None
