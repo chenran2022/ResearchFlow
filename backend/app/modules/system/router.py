@@ -7,12 +7,19 @@ from app.modules.system.schemas import (
     VersionResponse,
 )
 from app.core.response import ApiResponse
+import asyncio
 
 router = APIRouter(
     tags=["系统管理"]
 )
 
+@router.get("/debug/slow")
+async def debug_slow_request():
+    await asyncio.sleep(2)
 
+    return {"message": "慢请求测试完成"}
+
+    
 @router.get("/health", response_model=HealthResponse)
 async def health_check(request: Request):
     return {
@@ -44,7 +51,7 @@ async def version_check(request: Request):
     return ApiResponse[VersionResponse](data=info)
 
 
-from app.core.exceptions import PaperNotFoundError
+from app.core.exceptions import PaperNotFoundError,KnowledgeBaseNotFoundError
 
 @router.get("/debug/papers/{paper_id}")
 async def debug_paper_not_found(paper_id: int):
@@ -53,3 +60,7 @@ async def debug_paper_not_found(paper_id: int):
 @router.get("/debug/error")
 async def debug_unexpected_error():
     raise RuntimeError("内部测试错误")
+
+@router.get("/debug/knowledge-bases/{knowledge_base_id}")
+async def debug_knowledgebases_not_found(knowledge_base_id: int):
+    raise KnowledgeBaseNotFoundError(knowledge_base_id)
